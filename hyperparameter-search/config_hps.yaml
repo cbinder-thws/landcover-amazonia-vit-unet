@@ -1,0 +1,48 @@
+# Config.yaml for hyperparameter search
+data:
+  image_dir: C:/Users/yourname/path/to/image_tiles_folder
+  label_dir: C:/Users/yourname/path/to/label_tiles_folder
+  ser_data_path: C:/Users/yourname/path/to/serialized_data_folder
+  save_path: C:/Users/yourname/path/to/save_folder
+  apply_normalization: true
+
+evaluation:
+  visualize_outputs: false
+  visualize_k_samples: 0
+  save_predictions: false 
+model:
+  fusion_strategy: concat           # Options: concat, asymmetricgated, attention, multiscale, remotenet_kumar2023, branch_specific_remotenet_kumar2023, multiscale_gated_liu2022, weighted_multiscale_zhang2020
+  decoder_dropout: 0.1
+  decoder_type: highres             # Options: attention, highres, aspp, remotenet_dec_kumar2023, multihead
+  load_stored_weights: false
+  weight_path: outputs/best_model.pth
+  vit_freeze_layers: 8 
+  vit_freeze_before_fusion: false
+  vit_use_finetuned_vitweights: false
+scheduler:
+  anneal_strategy: cos              # Options: cos, linear
+  div_factor: 10  
+  final_div_factor: 30  
+  max_lr: 2e-5    
+  pct_start: 0.1
+  type: onecycle
+split:
+  ratios:
+  - 0.8   # train set
+  - 0.1   # val set
+  - 0.1   # test set
+training:
+  batch_size: 32  
+  data_augmentation: true
+  oversample_rare: false
+  oversample_factors:
+    - {threshold: 0.10, factor: 2} 
+    - {threshold: 0.05, factor: 4}
+    - {threshold: 0.01, factor: 8}     
+  epochs: 30 
+  gamma: 2.0
+  loss: focalloss                   # Options: crossentropy, crossentropy+lovasz, crossentropy+dice, focalloss
+  num_workers: 8 
+  modelname: modelname
+  notes: 
+  use_tensorboard: false
